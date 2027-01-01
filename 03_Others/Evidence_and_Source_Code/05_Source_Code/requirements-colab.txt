@@ -1,0 +1,30 @@
+# ViVQA-VLM — libraries to REPRODUCE the results on Google Colab (L4), pinned to the environment actually used.
+# Sources: per-run logs (train_log.json / metrics.json: torch, transformers, peft, paddleocr, paddlepaddle)
+#        + the W14 prototype environment snapshot: experiments/W14_env_freeze_L4.txt (pip freeze, 2026-11-02,
+#          NVIDIA L4, driver 580.82.07, Python 3.13.16). See docs/REPRODUCE.md section 1.
+#
+# torch: USE THE VERSION PRE-INSTALLED ON COLAB. Every official run recorded torch 2.11.0+cu130. If Colab changes its default:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
+#
+# Install:  pip install -r requirements-colab.txt     (the OCR lines at the end of the file are installed SEPARATELY, as instructed)
+
+transformers==5.17.0            # every official run
+peft==0.21.2                    # B3-full, SH (W10–W11); B2 / C3 (W07–W09) were trained with 0.21.1 — their adapters load with 0.21.2
+bitsandbytes==0.50.2            # 4-bit NF4 (W04 env + W14 freeze)
+accelerate==1.15.0              # W04 env + W14 freeze
+qwen-vl-utils==0.0.14
+huggingface_hub
+pyyaml
+gradio==6.31.0                  # prototype (W13–W14)
+pandas
+requests
+tqdm
+openpyxl
+pyvi==0.1.1                     # Vietnamese word segmentation — only for the W15 metric analysis (src/eval/metric_tokenization.py)
+
+# ---- OCR: do NOT install with -r. Follow exactly the procedure of notebooks 19 / 24 / 28 (section 2), because paddlepaddle-gpu
+# ---- overwrites torch's NCCL (W08). Versions = the versions used to build the OCR caches:
+# paddleocr==3.7.0
+# paddlepaddle-gpu==3.3.1   -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+# vietocr==0.3.13           (pip install --no-deps vietocr==0.3.13 && pip install gdown einops)
+# Pillow 11.3.0 is the Colab version; do NOT let vietocr downgrade it to 10.2.0.

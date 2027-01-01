@@ -1,0 +1,88 @@
+# =============================================================================
+# CENTRAL CONFIG for the Qwen2.5-VL + QLoRA baseline
+# -----------------------------------------------------------------------------
+# Philosophy: EVERY hyper-parameter of a run lives here, nothing is hard-coded
+# in the Python code. Each experiment (ablation) = its own config file, copied
+# from this file with a few lines changed. This satisfies the "Reproducibility
+# package" requirement of the project brief: config files + experiment log
+# (split, seed, settings per run).
+#
+# Usage:  python -m src.adaptation.train_qlora --dataset vivqa --run_name <run name>
+#         python -m src.eval.run_baseline --dataset vivqa --run_name <run name>
+# =============================================================================
+
+# --- Run identity: used to name the log/checkpoint folders ---
+run:
+  name: "qwen2_5_vl_3b_lora_vivqa_baseline"   # rename for every experiment
+  seed: 42                                     # FIXED seed for every run (required by the brief)
+  output_dir: "experiments/runs"               # where adapters + logs are stored
+
+# --- VLM backbone to reproduce (choose EXACTLY 1, as the brief requires) ---
+# It can be replaced by BLIP-2 / Florence-2, but target_modules (lora section)
+# must then match that architecture — see the comments in src/models/vlm_loader.py.
+model:
+  backbone: "qwen2_5_vl"                        # internal identifier (the loader relies on it)
+  model_id: "Qwen/Qwen2.5-VL-3B-Instruct"       # pretrained checkpoint on Hugging Face
+  torch_dtype: "bfloat16"                        # Frozen in W07 on L4: fp16 overflows (23 broken answers), bf16 is 1.71× faster than fp32.
+  min_pixels: 200704                             # 256*28*28 — reduced to save VRAM
+  max_pixels: 401408                             # 512 tokens. Frozen in W07: training ViTextVQA at 1280 tokens is 1.91× slower -> 1280*28*28 kept for the ablation.
+
+# --- 4-bit quantisation (QLoRA). This is where "PEFT-only / no full-FT" is implemented ---
+quantization:
+  enabled: true                                  # true = QLoRA (4-bit); false = plain LoRA (fp16)
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"                     # NormalFloat4 — the QLoRA standard
+  bnb_4bit_use_double_quant: true                # also compresses the quantisation constants
+  bnb_4bit_compute_dtype: "bfloat16"             # Must match model.torch_dtype (frozen in W07, L4 GPU).
+
+# --- LoRA adapter configuration (the ONLY parameters that are trained) ---
+lora:
+  r: 16                                          # rank — higher = more trainable parameters
+  lora_alpha: 32                                 # scaling factor (usually = 2*r)
+  lora_dropout: 0.05
+  bias: "none"
+  # The attention layers of the LLM decoder receive the adapter.
+  # NOTE: these module names are CORRECT for the Qwen2.5-VL family. Other backbones -> other names.
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+# --- Data (NOT ViVQA-X; this is ViVQA/ViTextVQA as required by the brief) ---
+data:
+  dataset_name: "vivqa"                          # "vivqa" (general) | "vitextvqa" (scene-text)
+  train_path: "data/vivqa/train.json"
+  val_path: "data/vivqa/val.json"
+  test_path: "data/vivqa/test.json"
+  image_dir: "data/vivqa/images"
+  ocr_cache: "data/vivqa/ocr_cache.json"         # OCR runs beforehand and is cached (see Step 3)
+  max_samples: null                              # null = use everything; set a small number for a smoke test
+  # --- OCR configuration (used for ViTextVQA / text-in-image questions) ---
+  ocr:
+    backend: "paddleocr"                         # paddleocr | paddledet_vietocr | mock
+    image_pattern: null                          # image-name pattern if the dataset only gives image_id
+    field_map: null                              # override field names if they differ from the defaults
+
+# --- Prompt mode (controls the ablation, does NOT change the model) ---
+# zero_shot | prompt_optimized | ocr | rag | ocr_rag
+prompting:
+  mode: "zero_shot"
+  max_new_tokens: 32                             # short answers -> small limit, prevents rambling
+
+# --- PEFT training ---
+training:
+  epochs: 3
+  per_device_batch_size: 2                       # small because VLMs are VRAM-hungry; increase on a stronger GPU
+  gradient_accumulation_steps: 8                 # effective batch = 2 * 8 = 16
+  learning_rate: 0.0002                          # 2e-4 — recommended level for LoRA
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  logging_steps: 10
+  save_strategy: "steps"                         # periodic checkpoints so a run can RESUME after a Colab disconnect
+  save_steps: 200                                # ViTextVQA ~1 hour / 200 steps on L4 -> at most ~1 hour lost on a disconnect
+  save_total_limit: 2                            # keep only the 2 latest checkpoints (enough to resume, saves Drive space)
+  # In addition, train_qlora.py saves the adapter at the end of EVERY epoch -> adapters/<run>/epoch_<k>/ to choose the epoch on dev.
+  gradient_checkpointing: true                   # trades speed for VRAM — needed on Colab
+
+# --- Evaluation metrics (PRIMARY per the brief: EM, VQA-Acc, ANLS) ---
+eval:
+  primary_metrics: ["exact_match", "vqa_accuracy", "anls"]
+  secondary_metrics: ["token_f1"]                # only to sit next to the F1 published by the ViTextVQA paper
+  anls_threshold: 0.5                            # standard ANLS threshold

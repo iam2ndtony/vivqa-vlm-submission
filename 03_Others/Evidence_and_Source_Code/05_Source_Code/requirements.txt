@@ -1,0 +1,18 @@
+# pin dependencies here
+
+# prepare_vivqa.py (download + prepare the ViVQA dataset)
+pandas
+requests
+tqdm
+
+# prepare_vitextvqa.py (download the official ViTextVQA from HF, gated)
+huggingface_hub
+
+# read configs/*.yaml (run_baseline.py, notebooks)
+pyyaml
+
+# make_audit_sheet.py (W07 manual review sheet)
+openpyxl
+
+# src/prototype/app.py (W13 prototype interface)
+gradio==6.31.0

@@ -1,0 +1,72 @@
+1. Scores recomputed from predictions.json (percent)
+PASS  B1_ViVQA               n=  3001  EM  22.09  ANLS  28.61  F1  38.05   thesis Table 6.2: EM 22.09
+PASS  B1_ViTextVQA           n= 10028  EM  29.12  ANLS  47.60  F1  53.89   thesis Table 6.2: EM 29.12
+PASS  C1_ViVQA               n=  3001  EM  73.78  ANLS  75.66  F1  76.20   thesis Table 6.4: EM 73.78
+PASS  C3_ViVQA               n=  3001  EM  76.64  ANLS  78.03  F1  78.84   thesis Table 6.4: EM 76.64
+PASS  B2_ViTextVQA           n= 10028  EM  50.26  ANLS  72.02  F1  71.16   thesis Table 6.4: EM 50.26
+PASS  B2sub_ViTextVQA        n= 10028  EM  46.56  ANLS  68.90  F1  67.83   thesis Table 6.5: EM 46.56
+PASS  B3_ViTextVQA           n= 10028  EM  49.10  ANLS  70.47  F1  70.03   thesis Table 6.5: EM 49.10
+PASS  B3full_ViTextVQA       n= 10028  EM  53.35  ANLS  73.89  F1  73.73   thesis Table 6.5: EM 53.35
+PASS  FS5_ViVQA              n=  3001  EM  20.03  ANLS  24.78  F1  31.41   thesis Table 6.3: EM 20.03
+PASS  SH_ViVQA               n=  3001  EM  73.51  ANLS  75.45  F1  76.09   thesis Table 6.3: EM 73.51
+PASS  R1_test2000            n=  2000  EM  16.70  ANLS  29.94  F1  43.50   thesis Table 6.3: EM 16.70
+PASS  FS5_test2000           n=  2000  EM  27.60  ANLS  46.20  F1  50.00   thesis Table 6.3: EM 27.60
+PASS  B1_test2000            n=  2000  EM  28.80  ANLS  47.53  F1  53.77   thesis Table 6.3: EM 28.80
+PASS  B1_OCRinput_test2000   n=  2000  EM  29.35  ANLS  48.02  F1  54.62   thesis Table 6.3: EM 29.35
+PASS  B2_test2000            n=  2000  EM  49.70  ANLS  71.91  F1  71.01   thesis Table 6.3: EM 49.70
+PASS  B2_OCRinput_test2000   n=  2000  EM  50.70  ANLS  72.14  F1  71.24   thesis Table 6.3: EM 50.70
+PASS  SH_test2000            n=  2000  EM  49.50  ANLS  71.12  F1  70.09   thesis Table 6.3: EM 49.50
+PASS  B2sub_seed42           n=  2000  EM  45.55  ANLS  68.48  F1  66.92   thesis Table 6.7: EM 45.55
+PASS  B2sub_OCRinput         n=  2000  EM  44.90  ANLS  67.78  F1  65.72   thesis Table 6.7: EM 44.90
+PASS  B3_noOCRinput          n=  2000  EM  45.00  ANLS  67.46  F1  66.17   thesis Table 6.7: EM 45.00
+PASS  B3_seed42              n=  2000  EM  49.25  ANLS  70.38  F1  69.81   thesis Table 6.7: EM 49.25
+PASS  B2sub_seed43           n=  2000  EM  44.75  ANLS  68.31  F1  66.68   thesis Table 6.9: EM 44.75
+PASS  B2sub_seed44           n=  2000  EM  46.05  ANLS  68.91  F1  67.42   thesis Table 6.9: EM 46.05
+PASS  B3_seed43              n=  2000  EM  49.00  ANLS  69.92  F1  69.64   thesis Table 6.9: EM 49.00
+PASS  B3_seed44              n=  2000  EM  48.80  ANLS  70.03  F1  69.67   thesis Table 6.9: EM 48.80
+PASS  A1_test2000            n=  2000  EM  48.70  ANLS  70.13  F1  69.78   thesis Table 6.10: EM 48.70
+PASS  A2_test2000            n=  2000  EM  50.30  ANLS  70.88  F1  70.84   thesis Table 6.10: EM 50.30
+PASS  C1_cleanval            n=   688  EM  73.11  ANLS  74.76  F1  75.44   thesis Section 6.2: EM 73.11
+PASS  C3epoch1_cleanval      n=   688  EM  71.51  ANLS  73.17  F1  73.91   thesis Section 6.2: EM 71.51
+PASS  C3_cleanval            n=   688  EM  77.03  ANLS  78.32  F1  78.92   thesis Section 6.2: EM 77.03
+PASS  B3full_EXIFfix         n= 10028  EM  53.63  ANLS  74.07  F1  73.96   thesis Section 6.7: EM 53.63
+
+2. Paired comparisons (exact McNemar test on the same questions)
+PASS  B1_ViTextVQA -> B2_ViTextVQA: only A right 423, only B right 2543, dEM +21.14, p < 1e-300   thesis Section 6.2
+PASS  C1_ViVQA -> C3_ViVQA: only A right 65, only B right 151, dEM +2.87, p = 4.6e-09   thesis Section 6.2: p = 4.6e-09
+PASS  C1_cleanval -> C3_cleanval: only A right 11, only B right 38, dEM +3.92, p = 0.00014   thesis Section 6.2: p = 0.00014
+PASS  B2sub_ViTextVQA -> B3_ViTextVQA: only A right 417, only B right 672, dEM +2.54, p = 1.1e-14   thesis Table 6.8: p = 1.1e-14
+PASS  B2_ViTextVQA -> B3full_ViTextVQA: only A right 395, only B right 705, dEM +3.09, p = 6.7e-21   thesis Table 6.8: p = 6.7e-21
+PASS  B3_ViTextVQA -> B2_ViTextVQA: only A right 668, only B right 784, dEM +1.16, p = 0.0025   thesis Section 6.3: p = 0.0025
+PASS  B1_test2000 -> B1_OCRinput_test2000: only A right 132, only B right 143, dEM +0.55, p = 0.55   thesis Table 6.6: p = 0.55
+PASS  B2_test2000 -> B2_OCRinput_test2000: only A right 121, only B right 141, dEM +1.00, p = 0.24   thesis Table 6.6: p = 0.24
+PASS  B2sub_seed42 -> B2sub_OCRinput: only A right 160, only B right 147, dEM -0.65, p = 0.49   thesis Section 6.4.2: p = 0.49
+PASS  B2sub_seed42 -> B3_noOCRinput: only A right 63, only B right 52, dEM -0.55, p = 0.35   thesis Section 6.4.2: p = 0.35
+PASS  B2sub_OCRinput -> B3_seed42: only A right 77, only B right 164, dEM +4.35, p = 2.2e-08   thesis Section 6.4.2: p = 2.2e-08
+PASS  B3_noOCRinput -> B3_seed42: only A right 62, only B right 147, dEM +4.25, p = 3.8e-09   thesis Section 6.4.2: p = 3.8e-09
+PASS  B2sub_seed42 -> B3_seed42: only A right 81, only B right 155, dEM +3.70, p = 1.7e-06   thesis Table 6.9: p = 1.7e-06
+PASS  B2sub_seed43 -> B3_seed43: only A right 77, only B right 162, dEM +4.25, p = 4e-08   thesis Table 6.9: p = 4e-08
+PASS  B2sub_seed44 -> B3_seed44: only A right 74, only B right 129, dEM +2.75, p = 0.00014   thesis Table 6.9: p = 0.00014
+PASS  B3_seed42 -> A1_test2000: only A right 60, only B right 49, dEM -0.55, p = 0.34   thesis Table 6.10: p = 0.34
+PASS  B3_seed42 -> A2_test2000: only A right 51, only B right 72, dEM +1.05, p = 0.071   thesis Table 6.10: p = 0.071
+PASS  C1_ViVQA -> SH_ViVQA: only A right 91, only B right 83, dEM -0.27, p = 0.6   thesis Table 6.11: p = 0.6
+PASS  B3_seed42 -> SH_test2000: only A right 75, only B right 80, dEM +0.25, p = 0.75   thesis Table 6.11: p = 0.75
+
+3. Baseline reproduction on TextVQA val (official VQA accuracy, ten gold answers per question)
+PASS  R0   n=5000  VQA-Acc 79.60   thesis Table 6.1: 79.60
+PASS  R0b  n=5000  VQA-Acc 75.21   thesis Table 6.1: 75.21
+
+4. Training logs
+PASS  C1       10799 questions, 675 steps, 3.03 h, 16.17 s/step, 6.62 GB, loss 1.97 -> 0.26   thesis Table 6.13
+PASS  C3       10799 questions, 1350 steps, 6.07 h, 16.20 s/step, 6.62 GB, loss 2.04 -> 0.23   thesis Table 6.13
+PASS  B2       35159 questions, 2198 steps, 11.99 h, 19.63 s/step, 6.88 GB, loss 1.76 -> 0.57   thesis Table 6.13
+PASS  B3-full  35159 questions, 2198 steps, 12.75 h, 20.89 s/step, 8.38 GB, loss 1.71 -> 0.53   thesis Table 6.13
+PASS  SH       18799 questions, 1175 steps, 6.07 h, 18.58 s/step, 8.15 GB, loss 1.72 -> 0.48   thesis Table 6.13
+
+5. POPE-vi F1 (random / popular / adversarial)
+PASS  POPE_B1            84.60 / 83.17 / 81.19   thesis Table 7.6
+PASS  POPE_B1_OCRprompt  83.39 / 81.99 / 80.59   thesis Table 7.6
+PASS  POPE_B3full        88.89 / 85.65 / 83.06   thesis Table 7.6
+PASS  POPE_SH            77.70 / 72.83 / 71.17   thesis Table 7.6
+
+61 of 61 checks passed.
